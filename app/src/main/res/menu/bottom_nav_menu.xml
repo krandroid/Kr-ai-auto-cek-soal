@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_scan"
+        android:icon="@drawable/ic_nav_scan"
+        android:title="@string/title_scan" />
+    <item
+        android:id="@+id/navigation_riwayat"
+        android:icon="@drawable/ic_nav_history"
+        android:title="@string/title_riwayat" />
+    <item
+        android:id="@+id/navigation_analisis"
+        android:icon="@drawable/ic_nav_analysis"
+        android:title="@string/title_analisis" />
+    <item
+        android:id="@+id/navigation_pengaturan"
+        android:icon="@drawable/ic_nav_settings"
+        android:title="@string/title_pengaturan" />
+</menu>

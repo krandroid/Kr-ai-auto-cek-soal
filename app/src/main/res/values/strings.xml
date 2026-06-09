@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">AITOX AI Auto</string>
+    <string name="title_scan">Scan</string>
+    <string name="title_riwayat">Riwayat</string>
+    <string name="title_analisis">Analisis</string>
+    <string name="title_pengaturan">Pengaturan</string>
+    
+    <!-- Tab Scan -->
+    <string name="btn_select_key">Pilih Kunci Jawaban</string>
+    <string name="btn_select_answer_sheet">Pilih Lembar Jawaban</string>
+    <string name="stats_soal_title">Statistik Soal</string>
+    <string name="label_student_name">Nama Siswa</string>
+    <string name="btn_start_grading">Mulai Koreksi</string>
+    <string name="hint_enter_student_name">Masukkan nama siswa...</string>
+    
+    <!-- Tab Riwayat -->
+    <string name="hint_search_riwayat">Cari riwayat...</string>
+    <string name="btn_clear_history">Hapus Riwayat</string>
+    <string name="btn_filter">Filter</string>
+    
+    <!-- Tab Analisis -->
+    <string name="class_stats">Statistik Kelas</string>
+    <string name="subject_stats">Statistik Mata Pelajaran</string>
+    
+    <!-- Tab Pengaturan -->
+    <string name="setting_dark_theme">Tema Gelap</string>
+    <string name="setting_ocr">OCR Settings</string>
+    <string name="setting_omr">OMR Settings</string>
+    <string name="setting_download_ai">Download Model AI</string>
+    <string name="setting_about">Tentang Aplikasi</string>
+    <string name="setting_backup">Backup Data</string>
+    <string name="setting_restore">Restore Data</string>
+</resources>

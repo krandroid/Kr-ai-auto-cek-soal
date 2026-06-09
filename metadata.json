@@ -1,0 +1,6 @@
+{
+  "name": "AITOX AI Auto",
+  "description": "Profesional, ringan, dan mudah digunakan untuk koreksi lembar jawaban murid secara otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
