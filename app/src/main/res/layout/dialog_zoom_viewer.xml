@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:padding="16dp">
+
+    <!-- Top HUD Banner -->
+    <LinearLayout
+        android:id="@+id/lay_zoom_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AITOX DEEP-SCAN GRAPH PANEL"
+            android:textColor="@color/secondary"
+            android:textSize="9sp"
+            android:letterSpacing="0.15"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_zoom_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DETAILED OMR MATRIX RESOLUTION"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/tv_zoom_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pinch or use buttons below to examine binarized bubbles"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Outer Interactive Screen Area -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_zoom_screen"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="#0D142B"
+        app:cardCornerRadius="16dp"
+        app:strokeWidth="1.5dp"
+        app:strokeColor="#222D4F"
+        app:layout_constraintTop_toBottomOf="@id/lay_zoom_header"
+        app:layout_constraintBottom_toTopOf="@id/lay_zoom_advanced_controls">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="true"
+            android:clipToPadding="true">
+
+            <!-- Actual Loaded Document Zoomable Viewport -->
+            <com.github.chrisbanes.photoview.PhotoView
+                android:id="@+id/photo_view_zoomed"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <!-- Interactive Zoom Target Frame (this is what gets scaled/panned!) -->
+            <LinearLayout
+                android:id="@+id/lay_zoom_target_content"
+                android:layout_width="260dp"
+                android:layout_height="280dp"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/hud_dashed_border"
+                android:padding="20dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <!-- Inner Radar/Reticle Stamp -->
+                <TextView
+                    android:id="@+id/tv_zoom_item_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FILTER: ACTIVE STATE"
+                    android:textColor="@color/secondary"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1" />
+
+                <!-- Mock Bubble Matrix Rows inside the Zoom content -->
+                <LinearLayout
+                    android:id="@+id/lay_zoom_matrix_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:layout_marginTop="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Row #1:  ● ○ ○ ○ ○  [A]"
+                        android:textColor="@color/secondary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Row #2:  ○ ○ ● ○ ○  [C]"
+                        android:textColor="@color/secondary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Row #3:  ○ ● ○ ○ ○  [B]"
+                        android:textColor="@color/secondary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Row #4:  ○ ○ ○ ○ ●  [E]"
+                        android:textColor="@color/secondary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Row #5:  ○ ○ ○ ● ○  [D]"
+                        android:textColor="@color/secondary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Row #6:  ● ○ ○ ○ ○  [A]"
+                        android:textColor="@color/secondary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Row #7:  ○ ○ ○ ● ○  [D]"
+                        android:textColor="@color/secondary"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="8dp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_zoom_lens_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SCANNER RESOLUTION: 300 DPI"
+                    android:textColor="#5048E5"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="16dp" />
+
+            </LinearLayout>
+
+            <!-- Hologram Corner HUD Lines -->
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_hud_corner_tl"
+                android:layout_margin="8dp"
+                app:tint="@color/secondary"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_hud_corner_tr"
+                android:layout_margin="8dp"
+                app:tint="@color/secondary"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_hud_corner_bl"
+                android:layout_margin="8dp"
+                app:tint="@color/secondary"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_hud_corner_br"
+                android:layout_margin="8dp"
+                app:tint="@color/secondary"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Floating Current Scale Indicator -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                app:cardCornerRadius="6dp"
+                app:cardBackgroundColor="#CC0D142B"
+                app:strokeWidth="1dp"
+                app:strokeColor="#222D4F"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_zoom_percent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ZOOM: 100%"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/white"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Secondary Controls Deck (Rotate, Fit Width, Fit Height) -->
+    <LinearLayout
+        android:id="@+id/lay_zoom_advanced_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/lay_zoom_controls">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_rotate"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="ROTASI 90°"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/card_dark"
+            android:layout_marginEnd="6dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_fit_width"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="FIT LEBAR"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/card_dark"
+            android:layout_marginHorizontal="6dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_fit_screen"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="FIT SCREEN"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/card_dark"
+            android:layout_marginStart="6dp" />
+
+    </LinearLayout>
+
+    <!-- Bottom Controls Deck -->
+    <LinearLayout
+        android:id="@+id/lay_zoom_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@id/btn_close_zoom">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_zoom_out"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="54dp"
+            android:layout_height="48dp"
+            android:text="-"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/card_dark"
+            android:layout_marginEnd="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_zoom_reset"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="RESET ZOOM"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/card_dark"
+            android:layout_marginHorizontal="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_zoom_in"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="54dp"
+            android:layout_height="48dp"
+            android:text="+"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/card_dark"
+            android:layout_marginStart="10dp" />
+
+    </LinearLayout>
+
+    <!-- Close dialogue -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_close_zoom"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="KEMBALI KE PANEL UTAMA"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/primary"
+        app:cornerRadius="12dp"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -220,9 +220,13 @@
 
                     <!-- Preview Frame Left -->
                     <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/card_preview_key_container"
                         android:layout_width="match_parent"
                         android:layout_height="120dp"
                         android:layout_marginTop="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground"
                         app:cardBackgroundColor="#0D142B"
                         app:cardCornerRadius="10dp"
                         app:strokeWidth="1dp"
@@ -232,57 +236,34 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent">
 
-                            <!-- Mock OMR Dots preview grid -->
+                            <!-- Actual Image Preview -->
+                            <ImageView
+                                android:id="@+id/iv_key_preview"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone" />
+
+                            <!-- No Document Placeholder -->
                             <LinearLayout
+                                android:id="@+id/layout_key_placeholder"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
                                 android:gravity="center"
+                                android:visibility="visible"
                                 app:layout_constraintTop_toTopOf="parent"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent">
 
-                                <!-- Rows of simulated bubble sheets -->
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="● ○ ○ ○ ○  [A]"
-                                    android:textColor="@color/secondary"
+                                    android:text="Tidak ada dokumen"
+                                    android:textColor="#5C607D"
                                     android:textSize="11sp"
-                                    android:fontFamily="monospace" />
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="○ ○ ● ○ ○  [C]"
-                                    android:textColor="@color/secondary"
-                                    android:textSize="11sp"
-                                    android:fontFamily="monospace"
-                                    android:layout_marginTop="2dp" />
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="○ ● ○ ○ ○  [B]"
-                                    android:textColor="@color/secondary"
-                                    android:textSize="11sp"
-                                    android:fontFamily="monospace"
-                                    android:layout_marginTop="2dp" />
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="○ ○ ○ ○ ●  [E]"
-                                    android:textColor="@color/secondary"
-                                    android:textSize="11sp"
-                                    android:fontFamily="monospace"
-                                    android:layout_marginTop="2dp" />
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="○ ○ ○ ● ○  [D]"
-                                    android:textColor="@color/secondary"
-                                    android:textSize="11sp"
-                                    android:fontFamily="monospace"
-                                    android:layout_marginTop="2dp" />
+                                    android:fontFamily="sans-serif-medium" />
                             </LinearLayout>
 
                             <!-- Dynamic overlay indicator for selected template -->
@@ -297,7 +278,7 @@
                                     android:id="@+id/tv_kunci_preview_name"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:text="Matematika SMA"
+                                    android:text="Belum ada berkas"
                                     android:textColor="@color/white"
                                     android:textSize="10sp"
                                     android:textStyle="bold"
@@ -308,6 +289,18 @@
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
                     </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Document status indicator -->
+                    <TextView
+                        android:id="@+id/tv_key_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_gravity="center_horizontal"
+                        android:text="Belum Dipilih"
+                        android:textColor="#FF9800"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
                     <!-- Row Action Buttons (📷 and 📁) -->
                     <LinearLayout
@@ -382,9 +375,13 @@
 
                     <!-- Preview Frame Right -->
                     <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/card_preview_student_container"
                         android:layout_width="match_parent"
                         android:layout_height="120dp"
                         android:layout_marginTop="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground"
                         app:cardBackgroundColor="#0D142B"
                         app:cardCornerRadius="10dp"
                         app:strokeWidth="1dp"
@@ -394,37 +391,34 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent">
 
-                            <!-- Mock OMR Dots preview grid -->
+                            <!-- Actual Image Preview -->
+                            <ImageView
+                                android:id="@+id/iv_student_preview"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone" />
+
+                            <!-- No Document Placeholder -->
                             <LinearLayout
+                                android:id="@+id/layout_student_placeholder"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
                                 android:gravity="center"
+                                android:visibility="visible"
                                 app:layout_constraintTop_toTopOf="parent"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent">
 
-                                <!-- Laser scanner grid simulation -->
                                 <TextView
-                                    android:id="@+id/tv_murid_preview_grid"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Ready"
-                                    android:textColor="@color/text_secondary"
-                                    android:textSize="12sp"
-                                    android:textStyle="bold"
-                                    android:textAllCaps="true" />
-
-                                <TextView
-                                    android:id="@+id/tv_murid_preview_status"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Kamera Aktif"
-                                    android:textColor="#5048E5"
-                                    android:textSize="9sp"
-                                    android:layout_marginTop="4dp" />
-
+                                    android:text="Tidak ada dokumen"
+                                    android:textColor="#5C607D"
+                                    android:textSize="11sp"
+                                    android:fontFamily="sans-serif-medium" />
                             </LinearLayout>
 
                             <!-- Laser HUD Scanning bar animation/mock overlay -->
@@ -448,7 +442,7 @@
                                     android:id="@+id/tv_murid_preview_name"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:text="Kamera Siap"
+                                    android:text="Belum ada berkas"
                                     android:textColor="@color/white"
                                     android:textSize="10sp"
                                     android:textStyle="bold"
@@ -459,6 +453,18 @@
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
                     </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Document status indicator -->
+                    <TextView
+                        android:id="@+id/tv_student_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_gravity="center_horizontal"
+                        android:text="Belum Dipilih"
+                        android:textColor="#FF9800"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
                     <!-- Row Action Buttons (📷 and 📁) -->
                     <LinearLayout
@@ -587,7 +593,7 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_scanning_status"
             android:layout_width="match_parent"
-            android:layout_height="220dp"
+            android:layout_height="200dp"
             android:layout_marginTop="20dp"
             android:visibility="gone"
             app:strokeWidth="0dp"
@@ -687,6 +693,335 @@
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card Hasil Cepat Container -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_quick_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:visibility="visible"
+            app:cardBackgroundColor="@color/card_dark"
+            app:cardCornerRadius="20dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="#1F2646"
+            app:layout_constraintTop_toBottomOf="@id/card_scanning_status"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Header block -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:background="@color/accent_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CARD HASIL CEPAT"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="0.1"
+                        android:layout_marginStart="8dp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="6dp"
+                        app:cardBackgroundColor="#2200FF87"
+                        app:strokeWidth="0dp">
+
+                        <TextView
+                            android:id="@+id/tv_result_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="DUMMY"
+                            android:textColor="@color/accent_green"
+                            android:textSize="9sp"
+                            android:textStyle="bold"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="3dp" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#15FFFFFF"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Student & Subject Details -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NAMA SISWA"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="8sp"
+                            android:letterSpacing="0.08"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_result_student_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Belum Diisi"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="2dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Subject: Matematika SMA (40 Soal)"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="10sp"
+                            android:layout_marginTop="4dp" />
+
+                    </LinearLayout>
+
+                    <!-- Score display block -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/hud_dashed_border"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:id="@+id/tv_result_score"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="--"
+                            android:textColor="@color/secondary"
+                            android:textSize="24sp"
+                            android:fontFamily="sans-serif-black" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NILAI AKHIR"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="8sp"
+                            android:letterSpacing="0.05"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Detailed statistics block using horizontal LinearLayout weights for simplicity & responsiveness -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <!-- Benar -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        app:cardBackgroundColor="#0D142B"
+                        app:strokeColor="#1F2646"
+                        app:strokeWidth="1dp"
+                        app:cardCornerRadius="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="BENAR"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="8sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_result_correct"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="--"
+                                android:textColor="@color/accent_green"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="2dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Salah -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        app:cardBackgroundColor="#0D142B"
+                        app:strokeColor="#1F2646"
+                        app:strokeWidth="1dp"
+                        app:cardCornerRadius="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="SALAH"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="8sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_result_wrong"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="--"
+                                android:textColor="@color/accent_red"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="2dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Kosong -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        app:cardBackgroundColor="#0D142B"
+                        app:strokeColor="#1F2646"
+                        app:strokeWidth="1dp"
+                        app:cardCornerRadius="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="KOSONG"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="8sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_result_empty"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="--"
+                                android:textColor="@color/secondary"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="2dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Akurasi -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        app:cardBackgroundColor="#0D142B"
+                        app:strokeColor="#1F2646"
+                        app:strokeWidth="1dp"
+                        app:cardCornerRadius="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="AKURASI"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="8sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_result_accuracy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="--"
+                                android:textColor="@color/primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="2dp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+            </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
