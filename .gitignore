@@ -16,6 +16,13 @@
 local.properties
 .env
 debug.keystore
+*.traineddata
+tessdata/
+app/src/main/assets/tessdata/
+models/
+*.gguf
+*.bin
+*.tflite
 *.apk
 /build
 .build-outputs/
